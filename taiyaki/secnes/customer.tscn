@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://b6jxafjmof4as"]
+
+[ext_resource type="Script" uid="uid://bwys0w3lerx34" path="res://scripts/customer.gd" id="1_7570n"]
+[ext_resource type="Texture2D" uid="uid://oujfl1f1ti4p" path="res://assets/sprite/Batman Character Set 01.png" id="1_m7fit"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q2rkh"]
+atlas = ExtResource("1_m7fit")
+region = Rect2(0, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xilbg"]
+atlas = ExtResource("1_m7fit")
+region = Rect2(48, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1sqb"]
+atlas = ExtResource("1_m7fit")
+region = Rect2(96, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ut0oa"]
+atlas = ExtResource("1_m7fit")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v2hpf"]
+atlas = ExtResource("1_m7fit")
+region = Rect2(48, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q0qsm"]
+atlas = ExtResource("1_m7fit")
+region = Rect2(96, 48, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q2rkh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xilbg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1sqb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ut0oa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v2hpf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q0qsm")
+}],
+"loop": 0,
+"name": &"walking",
+"speed": 5.0
+}]
+
+[node name="customer" type="Node2D" unique_id=1247106789]
+script = ExtResource("1_7570n")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=630314902]
+scale = Vector2(1.9, 1.9)
+sprite_frames = SubResource("SpriteFrames_xrivr")
+
+[node name="Label" type="Label" parent="." unique_id=875152853]
+offset_left = -23.0
+offset_top = -68.0
+offset_right = 17.0
+offset_bottom = -45.0

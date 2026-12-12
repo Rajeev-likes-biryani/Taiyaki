@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dus8vbipffi8x"]
+
+[ext_resource type="Script" uid="uid://bcuo51dps4i6i" path="res://scripts/main.gd" id="1_32wl5"]
+[ext_resource type="Texture2D" uid="uid://jpnw3b3ktlpb" path="res://assets/sprite/Taiyaki-stall1.png" id="1_mxley"]
+
+[node name="main" type="Node2D" unique_id=455749536]
+script = ExtResource("1_32wl5")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1991249897]
+offset_left = -296.0
+offset_top = -160.0
+offset_right = 288.0
+color = Color(0.5294118, 1, 1, 1)
+
+[node name="grass" type="ColorRect" parent="." unique_id=947336038]
+offset_left = -294.0
+offset_top = 1.0
+offset_right = 294.0
+offset_bottom = 163.0
+color = Color(0.5137255, 1, 0.23921569, 1)
+
+[node name="TaiyakiStall1" type="Sprite2D" parent="." unique_id=1280284083]
+scale = Vector2(1.9, 1.9)
+texture = ExtResource("1_mxley")
+
+[node name="money-label" type="Label" parent="." unique_id=853225702]
+offset_left = -211.0
+offset_top = -148.0
+offset_right = -108.0
+offset_bottom = -101.0
+text = "Money: "
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=468701445]
+zoom = Vector2(2, 2)
+
+[node name="Button" type="Button" parent="." unique_id=994205749]
+offset_left = -241.0
+offset_top = 76.0
+offset_right = -106.0
+offset_bottom = 113.0
+text = "Serve Taiyaki"
+
+[node name="customer-timer" type="Timer" parent="." unique_id=2047110614]
+wait_time = 10.0
+autostart = true
+
+[node name="enterance" type="Marker2D" parent="." unique_id=1867893375]
+position = Vector2(262, 34)
+
+[node name="counter" type="Marker2D" parent="." unique_id=2000563754]
+position = Vector2(77, 44)
+
+[node name="end" type="Marker2D" parent="." unique_id=939164705]
+position = Vector2(-276, 43)
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="timeout" from="customer-timer" to="." method="_on_customertimer_timeout"]
