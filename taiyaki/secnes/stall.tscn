@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://b1qold008g4kq"]
+
+[ext_resource type="Script" uid="uid://1c1xytdhrp4t" path="res://node_2d.gd" id="1_cr4nx"]
+[ext_resource type="Texture2D" uid="uid://jpnw3b3ktlpb" path="res://assets/sprite/Taiyaki-stall1.png" id="2_dvlgy"]
+
+[node name="stall" type="Node2D" unique_id=520100019]
+script = ExtResource("1_cr4nx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1962101113]
+texture_filter = 1
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_dvlgy")
+
+[node name="counter" type="Marker2D" parent="." unique_id=1536751028]
+position = Vector2(53, 33)
+
+[node name="cook-timer" type="Timer" parent="." unique_id=228830555]
+wait_time = 3.0
+one_shot = true
+
+[node name="bad-taiyaki" type="Timer" parent="." unique_id=446580711]
+wait_time = 5.0
+one_shot = true
+
+[node name="labels" type="Node2D" parent="." unique_id=403441308]
+
+[node name="money-label" type="Label" parent="labels" unique_id=1306284156]
+offset_left = -58.0
+offset_top = -82.0
+offset_right = 4.0
+offset_bottom = -59.0
+text = "Money: "
+
+[node name="ready-label" type="Label" parent="labels" unique_id=210039001]
+offset_left = 31.0
+offset_top = -69.0
+offset_right = 87.0
+offset_bottom = -46.0
+theme_override_font_sizes/font_size = 8
+text = "ready:"
+
+[node name="rating" type="Label" parent="labels" unique_id=463249470]
+offset_left = 30.0
+offset_top = -117.0
+offset_right = 58.0
+offset_bottom = -90.0
+theme_override_font_sizes/font_size = 8
+text = "rating: 
+"
+
+[node name="taiyaki-condition" type="Label" parent="labels" unique_id=1811246906]
+offset_left = -56.0
+offset_top = -103.0
+offset_right = -16.0
+offset_bottom = -80.0
+
+[node name="batter-availability" type="Label" parent="labels" unique_id=797914728]
+offset_left = -64.0
+offset_top = -116.0
+offset_right = -2.0
+offset_bottom = -104.0
+theme_override_font_sizes/font_size = 8
+text = "Batter-quantity:"
+
+[connection signal="timeout" from="cook-timer" to="." method="_on_cooktimer_timeout"]
+[connection signal="timeout" from="bad-taiyaki" to="." method="_on_badtaiyaki_timeout"]

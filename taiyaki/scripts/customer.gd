@@ -2,7 +2,7 @@ extends Node2D
 @onready var label: Label = $Label
 
 
-
+var stall
 var target = Vector2.ZERO
 var speed = 60
 var taiyaki = 0
@@ -20,6 +20,17 @@ func _process(delta: float) -> void:
 	else :
 		$Sprite2D.play("walking")
 		label.visible = false
-	if served == true: 
-		await get_tree().create_timer(5.0).timeout
-		queue_free()
+
+
+func _on_patiencetimer_timeout() -> void:
+	if served:
+		return
+	if stall.line[0] == self :
+		stall.number = 0	
+	stall.line.erase(self)
+	stall.update_line()
+	served = true
+	target = get_parent().get_node("end").global_position
+	stall.rate -= 0.5
+	stall.rate = clamp(stall.rate,0.5 ,  5)
+	stall.rating.text = ("rating: " + str(stall.rate))

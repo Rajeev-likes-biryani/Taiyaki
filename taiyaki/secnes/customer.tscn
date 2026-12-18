@@ -62,7 +62,6 @@ animations = [{
 script = ExtResource("1_7570n")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=630314902]
-scale = Vector2(1.9, 1.9)
 sprite_frames = SubResource("SpriteFrames_xrivr")
 
 [node name="Label" type="Label" parent="." unique_id=875152853]
@@ -70,3 +69,9 @@ offset_left = -23.0
 offset_top = -68.0
 offset_right = 17.0
 offset_bottom = -45.0
+
+[node name="Patience-timer" type="Timer" parent="." unique_id=906189639]
+wait_time = 10.0
+autostart = true
+
+[connection signal="timeout" from="Patience-timer" to="." method="_on_patiencetimer_timeout"]
