@@ -8,6 +8,7 @@
 script = ExtResource("1_32wl5")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1881407341]
+texture_filter = 1
 position = Vector2(240.5, 135)
 scale = Vector2(1.145238, 1)
 texture = ExtResource("2_32wl5")
@@ -30,10 +31,64 @@ position = Vector2(133, 182)
 serve_action = "player_2_serve"
 cook_action = "p2_cook"
 buy_action = "p2_buy"
+price_up_action = "p2_price_up"
+price_down_action = "p2_price_down"
 
 [node name="counter" parent="stall2" index="1" unique_id=1536751028]
 position = Vector2(48, 30)
 
+[node name="game-over" type="Label" parent="." unique_id=1340580440]
+offset_left = 18.0
+offset_top = 3.0
+offset_right = 73.0
+offset_bottom = 26.0
+theme_override_font_sizes/font_size = 24
+
+[node name="game-over2" type="Timer" parent="." unique_id=736421606]
+wait_time = 180.0
+one_shot = true
+autostart = true
+
+[node name="winner-screen" type="CanvasLayer" parent="." unique_id=14000101]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="winner-screen" unique_id=1339915489]
+offset_right = 483.0
+offset_bottom = 269.0
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="result" type="Label" parent="winner-screen/ColorRect" unique_id=1761437505]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.5
+offset_top = -41.5
+offset_right = 28.5
+offset_bottom = -18.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Money:"
+
+[node name="Button" type="Button" parent="winner-screen/ColorRect" unique_id=201373214]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.5
+offset_top = -15.5
+offset_right = 32.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Restart"
+
 [connection signal="timeout" from="customer-timer" to="." method="_on_customertimer_timeout"]
+[connection signal="timeout" from="game-over2" to="." method="_on_gameover_2_timeout"]
+[connection signal="pressed" from="winner-screen/ColorRect/Button" to="." method="_on_button_pressed"]
 
 [editable path="stall2"]
