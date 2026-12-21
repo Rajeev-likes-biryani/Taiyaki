@@ -12,8 +12,7 @@ extends Node2D
 @onready var grill: Sprite2D = $"props/grill"
 @onready var taiyaki_batter: Sprite2D = $"props/taiyaki-batter"
 @onready var taiyaki_plate: Sprite2D = $"props/taiyaki-plate"
-
-
+var tip = 0
 
 
 var price =  300
@@ -98,8 +97,18 @@ func _served() -> void:
 	if number ==  line[0].taiyaki:
 		line[0].served = true
 		line[0].target = $"../end".position
+		tip = ceil(line[0].get_node("Patience-timer").time_left) * 10
+		money += tip
 		money += line[0].taiyaki * price
+		taiyaki_condition.text = str(tip) + " +tip!"
 		rate += 0.2
+		if line[0].vip == true:
+			rate += 0.5
+			money += line[0].taiyaki * (price )
+			tip = ceil(line[0].get_node("Patience-timer").time_left) * 20
+			money += tip
+			taiyaki_condition.text = str(tip) + " +tip!"
+		
 		rate = clamp(rate,0.5 ,  5)
 		rating.text = ("rating: " + str(rate))
 		money_label.text = ("Money: " + str(money) + " Yen")

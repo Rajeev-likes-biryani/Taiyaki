@@ -1,68 +1,24 @@
 [gd_scene format=3 uid="uid://b6jxafjmof4as"]
 
 [ext_resource type="Script" uid="uid://bwys0w3lerx34" path="res://scripts/customer.gd" id="1_7570n"]
-[ext_resource type="Texture2D" uid="uid://oujfl1f1ti4p" path="res://assets/sprite/Batman Character Set 01.png" id="1_m7fit"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q2rkh"]
-atlas = ExtResource("1_m7fit")
-region = Rect2(0, 144, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xilbg"]
-atlas = ExtResource("1_m7fit")
-region = Rect2(48, 144, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_i1sqb"]
-atlas = ExtResource("1_m7fit")
-region = Rect2(96, 144, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ut0oa"]
-atlas = ExtResource("1_m7fit")
-region = Rect2(0, 48, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_v2hpf"]
-atlas = ExtResource("1_m7fit")
-region = Rect2(48, 48, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q0qsm"]
-atlas = ExtResource("1_m7fit")
-region = Rect2(96, 48, 48, 48)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_q2rkh")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_xilbg")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_i1sqb")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ut0oa")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_v2hpf")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_q0qsm")
-}],
-"loop": 0,
-"name": &"walking",
-"speed": 5.0
-}]
+[ext_resource type="SpriteFrames" uid="uid://bvyhefumpcyp8" path="res://secnes/npc7.tres" id="2_7570n"]
+[ext_resource type="SpriteFrames" uid="uid://djhulmvlxjq77" path="res://secnes/npc1.tres" id="2_q0qsm"]
+[ext_resource type="SpriteFrames" uid="uid://q11xycdswyo1" path="res://secnes/npc2.tres" id="3_px1mh"]
+[ext_resource type="SpriteFrames" uid="uid://byd06mrujobgy" path="res://secnes/npc3.tres" id="4_run2u"]
+[ext_resource type="SpriteFrames" uid="uid://cghxvioeyd51w" path="res://secnes/npc4.tres" id="5_bfy7c"]
+[ext_resource type="SpriteFrames" uid="uid://bu6vla7vlba7x" path="res://secnes/npc5.tres" id="6_n4ol4"]
+[ext_resource type="SpriteFrames" uid="uid://c8a1mmmevnslw" path="res://secnes/npc6.tres" id="7_qul3m"]
 
 [node name="customer" type="Node2D" unique_id=1247106789]
 script = ExtResource("1_7570n")
+vipskin = ExtResource("4_run2u")
+skins = Array[SpriteFrames]([ExtResource("2_q0qsm"), ExtResource("3_px1mh"), ExtResource("4_run2u"), ExtResource("5_bfy7c"), ExtResource("6_n4ol4"), ExtResource("7_qul3m"), ExtResource("2_7570n")])
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=630314902]
-sprite_frames = SubResource("SpriteFrames_xrivr")
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("2_7570n")
+animation = &"walking"
 
 [node name="Label" type="Label" parent="." unique_id=875152853]
 offset_left = -23.0
