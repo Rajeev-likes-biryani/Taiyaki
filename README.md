@@ -53,3 +53,5 @@ You can also buy batter during a round for 200 Yen each, but it's much cheaper i
  
 The shop and menus use the mouse.
 
+## Ai
+Ai was used to build me a color pallete and I used Ai for debugging since it was my frist game on my own without any tutorial. I also used ai while making the shop wince that was really confusing sorry.
