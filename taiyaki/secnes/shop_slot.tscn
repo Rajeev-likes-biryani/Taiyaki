@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cxyt6tboyt86i"]
+
+[ext_resource type="Texture2D" uid="uid://bjoy2h1h0b2t3" path="res://assets/sprite/shop-slot.png" id="1_tvw3s"]
+
+[node name="shop_slot" type="Panel" unique_id=1787876073]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(31, 32)
+offset_right = 31.0
+offset_bottom = 32.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1727262617]
+texture_filter = 1
+scale = Vector2(0.93749994, 0.93749994)
+texture = ExtResource("1_tvw3s")
+centered = false

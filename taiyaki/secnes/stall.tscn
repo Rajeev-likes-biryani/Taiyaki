@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://1c1xytdhrp4t" path="res://node_2d.gd" id="1_cr4nx"]
 [ext_resource type="Texture2D" uid="uid://jpnw3b3ktlpb" path="res://assets/sprite/Taiyaki-stall1.png" id="2_dvlgy"]
-[ext_resource type="Texture2D" uid="uid://bucgxss4b0isc" path="res://assets/sprite/taiyaki-grill-Sheet.png" id="3_fl3av"]
+[ext_resource type="Texture2D" uid="uid://dlosyt72tr7j" path="res://assets/sprite/taiyaki-single-grill-Sheet-export.png" id="3_fl3av"]
 [ext_resource type="Texture2D" uid="uid://dauyfrsjwcsa4" path="res://assets/sprite/batter-bowl-Sheet.png" id="4_rlhou"]
 [ext_resource type="Texture2D" uid="uid://bjc3edd3uwtdr" path="res://assets/sprite/taiyaki-plate-Sheet-Sheet.png" id="5_ttmei"]
 
@@ -34,10 +34,10 @@ offset_bottom = -59.0
 text = "Money: "
 
 [node name="ready-label" type="Label" parent="labels" unique_id=210039001]
-offset_left = 31.0
-offset_top = -69.0
-offset_right = 87.0
-offset_bottom = -46.0
+offset_left = 34.0
+offset_top = -83.0
+offset_right = 90.0
+offset_bottom = -60.0
 theme_override_font_sizes/font_size = 8
 text = "ready:"
 
@@ -52,9 +52,9 @@ text = "rating:
 
 [node name="taiyaki-condition" type="Label" parent="labels" unique_id=1811246906]
 offset_left = 30.0
-offset_top = -100.0
+offset_top = -105.0
 offset_right = 70.0
-offset_bottom = -77.0
+offset_bottom = -82.0
 theme_override_font_sizes/font_size = 8
 
 [node name="batter-availability" type="Label" parent="labels" unique_id=797914728]
@@ -72,6 +72,13 @@ offset_right = -22.0
 offset_bottom = -85.0
 theme_override_font_sizes/font_size = 8
 text = "Price: 300 yen"
+
+[node name="filling-label" type="Label" parent="labels" unique_id=958744262]
+offset_left = -63.0
+offset_top = -131.0
+offset_right = -23.0
+offset_bottom = -119.0
+theme_override_font_sizes/font_size = 8
 
 [node name="props" type="Node2D" parent="." unique_id=2108383755]
 
