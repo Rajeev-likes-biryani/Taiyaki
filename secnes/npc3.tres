@@ -1,0 +1,72 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://byd06mrujobgy"]
+
+[ext_resource type="Texture2D" uid="uid://blx7rqqeo8s4p" path="res://assets/sprite/NPC_3.png" id="1_udqjo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wofsu"]
+atlas = ExtResource("1_udqjo")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8seq5"]
+atlas = ExtResource("1_udqjo")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o5yu7"]
+atlas = ExtResource("1_udqjo")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0kdj1"]
+atlas = ExtResource("1_udqjo")
+region = Rect2(48, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v2mxl"]
+atlas = ExtResource("1_udqjo")
+region = Rect2(64, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfjr0"]
+atlas = ExtResource("1_udqjo")
+region = Rect2(80, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_788ek"]
+atlas = ExtResource("1_udqjo")
+region = Rect2(96, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c1pko"]
+atlas = ExtResource("1_udqjo")
+region = Rect2(112, 32, 16, 16)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wofsu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8seq5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o5yu7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0kdj1")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v2mxl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wfjr0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_788ek")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c1pko")
+}],
+"loop": 1,
+"name": &"walking",
+"speed": 5.0
+}]

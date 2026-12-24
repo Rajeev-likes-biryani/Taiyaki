@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://b1qold008g4kq"]
+
+[ext_resource type="Script" uid="uid://1c1xytdhrp4t" path="res://node_2d.gd" id="1_cr4nx"]
+[ext_resource type="Texture2D" uid="uid://jpnw3b3ktlpb" path="res://assets/sprite/Taiyaki-stall1.png" id="2_dvlgy"]
+[ext_resource type="Texture2D" uid="uid://dlosyt72tr7j" path="res://assets/sprite/taiyaki-single-grill-Sheet-export.png" id="3_fl3av"]
+[ext_resource type="Texture2D" uid="uid://dauyfrsjwcsa4" path="res://assets/sprite/batter-bowl-Sheet.png" id="4_rlhou"]
+[ext_resource type="Texture2D" uid="uid://bjc3edd3uwtdr" path="res://assets/sprite/taiyaki-plate-Sheet-Sheet.png" id="5_ttmei"]
+
+[node name="stall" type="Node2D" unique_id=520100019]
+script = ExtResource("1_cr4nx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1962101113]
+texture_filter = 1
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_dvlgy")
+
+[node name="counter" type="Marker2D" parent="." unique_id=1536751028]
+position = Vector2(53, 33)
+
+[node name="cook-timer" type="Timer" parent="." unique_id=228830555]
+wait_time = 3.0
+one_shot = true
+
+[node name="bad-taiyaki" type="Timer" parent="." unique_id=446580711]
+wait_time = 5.0
+one_shot = true
+
+[node name="labels" type="Node2D" parent="." unique_id=403441308]
+
+[node name="money-label" type="Label" parent="labels" unique_id=1306284156]
+offset_left = -62.0
+offset_top = -82.0
+offset_bottom = -59.0
+text = "Money: "
+
+[node name="ready-label" type="Label" parent="labels" unique_id=210039001]
+offset_left = 34.0
+offset_top = -83.0
+offset_right = 90.0
+offset_bottom = -60.0
+theme_override_font_sizes/font_size = 8
+text = "ready:"
+
+[node name="rating" type="Label" parent="labels" unique_id=463249470]
+offset_left = 30.0
+offset_top = -117.0
+offset_right = 58.0
+offset_bottom = -90.0
+theme_override_font_sizes/font_size = 8
+text = "rating: 
+"
+
+[node name="taiyaki-condition" type="Label" parent="labels" unique_id=1811246906]
+offset_left = 30.0
+offset_top = -105.0
+offset_right = 70.0
+offset_bottom = -82.0
+theme_override_font_sizes/font_size = 8
+
+[node name="batter-availability" type="Label" parent="labels" unique_id=797914728]
+offset_left = -64.0
+offset_top = -116.0
+offset_right = -2.0
+offset_bottom = -104.0
+theme_override_font_sizes/font_size = 8
+text = "Batter-quantity:"
+
+[node name="price-label" type="Label" parent="labels" unique_id=1168358906]
+offset_left = -62.0
+offset_top = -97.0
+offset_right = -22.0
+offset_bottom = -85.0
+theme_override_font_sizes/font_size = 8
+text = "Price: 300 yen"
+
+[node name="filling-label" type="Label" parent="labels" unique_id=958744262]
+offset_left = -63.0
+offset_top = -131.0
+offset_right = -23.0
+offset_bottom = -119.0
+theme_override_font_sizes/font_size = 8
+
+[node name="props" type="Node2D" parent="." unique_id=2108383755]
+
+[node name="grill" type="Sprite2D" parent="props" unique_id=1268203685]
+texture_filter = 1
+position = Vector2(-24, 0)
+scale = Vector2(0.7758621, 0.75)
+texture = ExtResource("3_fl3av")
+hframes = 4
+
+[node name="taiyaki-batter" type="Sprite2D" parent="props" unique_id=1834918820]
+texture_filter = 1
+position = Vector2(2, 5)
+scale = Vector2(0.5625, 0.60714287)
+texture = ExtResource("4_rlhou")
+hframes = 3
+
+[node name="taiyaki-plate" type="Sprite2D" parent="props" unique_id=1077013998]
+texture_filter = 1
+position = Vector2(27, 7)
+scale = Vector2(0.6354167, 0.5833334)
+texture = ExtResource("5_ttmei")
+hframes = 4
+
+[connection signal="timeout" from="cook-timer" to="." method="_on_cooktimer_timeout"]
+[connection signal="timeout" from="bad-taiyaki" to="." method="_on_badtaiyaki_timeout"]
