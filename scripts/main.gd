@@ -59,6 +59,11 @@ func _on_gameover_2_timeout() -> void:
 		winner = "player1 wins"
 	else:
 		winner = "draw"
+	if current_round < total_rounds :
+		$"winner-screen/ColorRect/title".text = "Round " + str(current_round) + " over"
+	else:
+		$"winner-screen/ColorRect/title".text = winner
+		$"winner-screen/ColorRect/next-round".visible = false
 	$"winner-screen".visible = true
 	$"winner-screen/ColorRect/p-1 result".text = ("player 1 stats: \n" + "Happy customers: " + str(stall.happy_customers) +"\n" + "Angry customers: " + str(stall.angry_customers) +  "\n" + "Taiyaki sold: " + str(stall.taiyaki_sold) + "\n" + "Burnt Taiyaki: " + str(stall.burnt_taiyaki) + "\n" + "vip customers: " + str(stall.vip_customers) + "\n" + "Total tips: " + str(stall.total_tips)  )
 	$"winner-screen/ColorRect/p-2 result".text = ("player 2 stats: \n" + "Happy customers: " + str(stall_2.happy_customers) +"\n" + "Angry customers: " + str(stall_2.angry_customers) +  "\n" + "Taiyaki sold: " + str(stall_2.taiyaki_sold) + "\n" + "Burnt Taiyaki: " + str(stall_2.burnt_taiyaki) + "\n" + "vip customers: " + str(stall_2.vip_customers) + "\n" + "Total tips: " + str(stall_2.total_tips))

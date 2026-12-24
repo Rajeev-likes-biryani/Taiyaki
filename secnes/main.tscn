@@ -53,7 +53,7 @@ offset_bottom = 26.0
 theme_override_font_sizes/font_size = 24
 
 [node name="game-over2" type="Timer" parent="." unique_id=736421606]
-wait_time = 10.0
+wait_time = 180.0
 one_shot = true
 autostart = true
 
@@ -67,10 +67,10 @@ color = Color(0, 0, 0, 0.5882353)
 
 [node name="p-1 result" type="Label" parent="winner-screen/ColorRect" unique_id=1761437505]
 layout_mode = 0
-offset_left = 291.0
-offset_top = 3.0
-offset_right = 348.0
-offset_bottom = 26.0
+offset_left = 298.0
+offset_top = 125.0
+offset_right = 329.0
+offset_bottom = 148.0
 theme_override_font_sizes/font_size = 8
 
 [node name="Button" type="Button" parent="winner-screen/ColorRect" unique_id=201373214]
@@ -88,14 +88,6 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "Restart"
 
-[node name="p-2 result" type="Label" parent="winner-screen/ColorRect" unique_id=1230712349]
-layout_mode = 0
-offset_left = 72.0
-offset_top = 8.0
-offset_right = 112.0
-offset_bottom = 34.0
-theme_override_font_sizes/font_size = 8
-
 [node name="next-round" type="Button" parent="winner-screen/ColorRect" unique_id=1797307863]
 layout_mode = 0
 offset_left = 191.0
@@ -104,11 +96,26 @@ offset_right = 288.0
 offset_bottom = 184.0
 text = "Next round"
 
+[node name="title" type="Label" parent="winner-screen/ColorRect" unique_id=1715752726]
+layout_mode = 0
+offset_left = 183.0
+offset_top = 55.0
+offset_right = 305.0
+offset_bottom = 78.0
+
+[node name="p-2 result" type="Label" parent="winner-screen/ColorRect" unique_id=1230712349]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 126.0
+offset_right = 113.0
+offset_bottom = 152.0
+theme_override_font_sizes/font_size = 8
+
 [node name="controlsp2" type="Label" parent="." unique_id=1118338360]
-offset_left = 1.0
-offset_top = 1.0
-offset_right = 135.0
-offset_bottom = 88.0
+offset_left = 69.0
+offset_top = 2.0
+offset_right = 203.0
+offset_bottom = 89.0
 theme_override_constants/line_spacing = -1
 theme_override_constants/paragraph_spacing = -2
 theme_override_font_sizes/font_size = 8
@@ -117,13 +124,14 @@ F to serve
 t to cook and remove from grill
 R to increase price
 E to decrease price
-G to buy batter"
+G to buy batter
+"
 
 [node name="controlsp1" type="Label" parent="." unique_id=516120444]
-offset_left = 361.0
-offset_top = 2.0
-offset_right = 480.0
-offset_bottom = 59.0
+offset_left = 286.0
+offset_top = 1.0
+offset_right = 405.0
+offset_bottom = 58.0
 theme_override_constants/line_spacing = -3
 theme_override_font_sizes/font_size = 8
 text = "player 1 controls:
@@ -131,7 +139,8 @@ K to serve
 J to cook and remove from grill
 P to increase price
 O to decrease price
-L to buy batter"
+L to buy batter
+right clcik to switch flavours"
 
 [node name="round-label" type="Label" parent="." unique_id=685472002]
 offset_left = 219.0
